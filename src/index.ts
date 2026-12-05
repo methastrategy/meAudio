@@ -13,7 +13,7 @@ export const APP_METADATA = {
   tagline: 'Multi-Track Digital Audio Workstation & Noise Reducer',
   category: 'AUDIO_3D',
   version: '1.0.0',
-  status: 'production',
+  status: 'preview',
   inspiredBy: 'Audacity / Adobe Audition / LMMS (LMMS/lmms)',
   supportedExtensions: [".wav",".mp3",".flac",".ogg"],
   privacyInvariant: '100% In-Device RAM Privacy (Zero-Cloud Upload)'
@@ -27,17 +27,21 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
   const shell = new StudioShell({
     appId: 'meaudio',
     appName: 'meAudio',
-    appTag: 'Audition / DAW',
+    appTag: 'Preview',
+    showUpdateBtn: false,
+    autoSteamStartup: false,
     version: '1.0.0',
     documentTitle: 'meAudio Studio — Multi-Track Digital Audio Workstation & Noise Reducer',
     theme: 'navy-black',
     menu: [
     {
         "id": "file",
+        "disabled": true,
         "label": "File",
         "items": [
             {
                 "id": "export-wav",
+                "disabled": true,
                 "label": "Export 24-bit WAV"
             }
         ]
@@ -49,14 +53,17 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
         "tools": [
             {
                 "id": "rec",
+                "disabled": true,
                 "label": "● Record"
             },
             {
                 "id": "play",
+                "disabled": true,
                 "label": "▶ Play"
             },
             {
                 "id": "denoise",
+                "disabled": true,
                 "label": "Spectral De-Noise"
             }
         ]
@@ -71,7 +78,7 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
         content: "<div style=\"padding: 10px; font-size: 11px; color: #f1f5f9;\">Track 1: Vocal_Mic (Mono)</div>"
       },
       center: {
-        content: "<div style=\"display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #07090e; color: #10b981;\">Spectral Frequency Waveform Display (48kHz)</div>"
+        content: "<div style=\"display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #07090e; color: #10b981;\">Preview • Spectral Frequency Waveform Display (48kHz) sample</div>"
       },
       right: {
         title: 'Master Strip',
@@ -89,16 +96,6 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
         "content": "meAudio DAW Active · 48,000 Hz"
     }
 ]
-    },
-    update: {
-      currentVersion: '1.0.0',
-      latestVersion: '1.0.0',
-      releaseDate: '2026-11-23',
-      changelog: [
-        'Initialized with centralized @mecraft/studio-shell standard',
-        '3-Pane professional desktop cockpit layout',
-        '100% In-Device RAM Privacy verification'
-      ]
     }
   });
 
